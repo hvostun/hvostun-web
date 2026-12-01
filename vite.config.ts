@@ -12,6 +12,8 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
+  // Свой Node-сервер вместо Cloudflare; сборки внутри Lovable пресет не меняет
+  nitro: { preset: "node-server" },
   vite: {
     server: {
       // 8080 занят локальной БД

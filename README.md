@@ -9,9 +9,18 @@ bun run dev
 
 Сайт откроется на http://localhost:5173.
 
+Продакшен-сборка (Node-сервер, тот же порт 5173):
+
+```bash
+bun run build
+bun run start
+```
+
+После правок в коде снова запусти `bun run build` и перезапусти `bun run start`.
+
 ## Доступ снаружи через tuna
 
-Cloudflare / Wrangler не нужны — tuna пробрасывает локальный `dev`-сервер.
+Cloudflare / Wrangler не нужны — tuna пробрасывает локальный сервер на порту 5173: `dev` или прод-сборку через `start`.
 
 CLI ставится отдельно: [установка tuna](https://tuna.am/docs/guides/install/install-cli/). Docker не нужен.
 
@@ -31,7 +40,7 @@ cp .env.example .env
 В одном терминале подними сайт, в другом — туннель:
 
 ```bash
-bun run dev
+bun run build && bun run start
 bun run tunnel
 ```
 
