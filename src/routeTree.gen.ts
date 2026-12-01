@@ -17,6 +17,7 @@ import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ResearchRouteImport } from './routes/research'
 import { Route as PoleznoIndexRouteImport } from './routes/polezno.index'
 import { Route as PoleznoPervyeDniDomaRouteImport } from './routes/polezno.pervye-dni-doma'
+import { Route as PoleznoSkolkoStoitBesplatnayaSobakaRouteImport } from './routes/polezno.skolko-stoit-besplatnaya-sobaka'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -58,6 +59,12 @@ const PoleznoPervyeDniDomaRoute = PoleznoPervyeDniDomaRouteImport.update({
   path: '/polezno/pervye-dni-doma',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PoleznoSkolkoStoitBesplatnayaSobakaRoute =
+  PoleznoSkolkoStoitBesplatnayaSobakaRouteImport.update({
+    id: '/polezno/skolko-stoit-besplatnaya-sobaka',
+    path: '/polezno/skolko-stoit-besplatnaya-sobaka',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -67,6 +74,7 @@ export interface FileRoutesByFullPath {
   '/privacy': typeof PrivacyRoute
   '/research': typeof ResearchRoute
   '/polezno/pervye-dni-doma': typeof PoleznoPervyeDniDomaRoute
+  '/polezno/skolko-stoit-besplatnaya-sobaka': typeof PoleznoSkolkoStoitBesplatnayaSobakaRoute
   '/polezno/': typeof PoleznoIndexRoute
 }
 export interface FileRoutesByTo {
@@ -77,6 +85,7 @@ export interface FileRoutesByTo {
   '/privacy': typeof PrivacyRoute
   '/research': typeof ResearchRoute
   '/polezno/pervye-dni-doma': typeof PoleznoPervyeDniDomaRoute
+  '/polezno/skolko-stoit-besplatnaya-sobaka': typeof PoleznoSkolkoStoitBesplatnayaSobakaRoute
   '/polezno': typeof PoleznoIndexRoute
 }
 export interface FileRoutesById {
@@ -88,6 +97,7 @@ export interface FileRoutesById {
   '/privacy': typeof PrivacyRoute
   '/research': typeof ResearchRoute
   '/polezno/pervye-dni-doma': typeof PoleznoPervyeDniDomaRoute
+  '/polezno/skolko-stoit-besplatnaya-sobaka': typeof PoleznoSkolkoStoitBesplatnayaSobakaRoute
   '/polezno/': typeof PoleznoIndexRoute
 }
 export interface FileRouteTypes {
@@ -100,6 +110,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/research'
     | '/polezno/pervye-dni-doma'
+    | '/polezno/skolko-stoit-besplatnaya-sobaka'
     | '/polezno/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -110,6 +121,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/research'
     | '/polezno/pervye-dni-doma'
+    | '/polezno/skolko-stoit-besplatnaya-sobaka'
     | '/polezno'
   id:
     | '__root__'
@@ -120,6 +132,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/research'
     | '/polezno/pervye-dni-doma'
+    | '/polezno/skolko-stoit-besplatnaya-sobaka'
     | '/polezno/'
   fileRoutesById: FileRoutesById
 }
@@ -131,6 +144,7 @@ export interface RootRouteChildren {
   PrivacyRoute: typeof PrivacyRoute
   ResearchRoute: typeof ResearchRoute
   PoleznoPervyeDniDomaRoute: typeof PoleznoPervyeDniDomaRoute
+  PoleznoSkolkoStoitBesplatnayaSobakaRoute: typeof PoleznoSkolkoStoitBesplatnayaSobakaRoute
   PoleznoIndexRoute: typeof PoleznoIndexRoute
 }
 
@@ -192,6 +206,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PoleznoPervyeDniDomaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/polezno/skolko-stoit-besplatnaya-sobaka': {
+      id: '/polezno/skolko-stoit-besplatnaya-sobaka'
+      path: '/polezno/skolko-stoit-besplatnaya-sobaka'
+      fullPath: '/polezno/skolko-stoit-besplatnaya-sobaka'
+      preLoaderRoute: typeof PoleznoSkolkoStoitBesplatnayaSobakaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -203,6 +224,8 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyRoute: PrivacyRoute,
   ResearchRoute: ResearchRoute,
   PoleznoPervyeDniDomaRoute: PoleznoPervyeDniDomaRoute,
+  PoleznoSkolkoStoitBesplatnayaSobakaRoute:
+    PoleznoSkolkoStoitBesplatnayaSobakaRoute,
   PoleznoIndexRoute: PoleznoIndexRoute,
 }
 export const routeTree = rootRouteImport
