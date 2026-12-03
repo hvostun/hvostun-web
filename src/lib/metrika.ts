@@ -1,4 +1,13 @@
-type Goal = "research_click" | "pilot_click" | "article_read";
+export type Goal =
+  | "research_click"
+  | "pilot_click"
+  | "article_read"
+  | "research_target_week1"
+  | "research_from_6m_under_5d"
+  | "research_from_6m_5_to_14d"
+  | "research_from_6m_over_14d"
+  | "research_under_6m_filtered";
+
 type GoalParams = Record<string, string>;
 type MetrikaCommand =
   | [
@@ -68,4 +77,36 @@ export function trackMetrikaPage(href: string) {
 
 export function trackMetrikaGoal(goal: Goal, params: GoalParams) {
   getMetrika()?.(counterId, "reachGoal", goal, params);
+}
+
+export function buildTrackedFormUrl(baseUrl: string, dogAge: string): string {
+  if (typeof window === "undefined") return baseUrl;
+  try {
+    const target = new URL(baseUrl);
+    const currentParams = new URLSearchParams(window.location.search);
+    const utmKeys = [
+      "utm_source",
+      "utm_medium",
+      "utm_campaign",
+      "utm_content",
+      "utm_term",
+    ] as const;
+
+    for (const key of utmKeys) {
+      const val = currentParams.get(key);
+      if (val) target.searchParams.set(key, val);
+    }
+
+    target.searchParams.set("dog_age", dogAge);
+
+    const match = document.cookie.match(/(?:^|;\s*)_ym_uid=([^;]+)/);
+    const ymUid = match?.[1];
+    if (ymUid) {
+      target.searchParams.set("_ym_uid", decodeURIComponent(ymUid));
+    }
+
+    return target.toString();
+  } catch {
+    return baseUrl;
+  }
 }
