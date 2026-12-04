@@ -13,7 +13,7 @@ export const RESEARCH_FORM_URLS = {
 
 export const PILOT_FORM_URL = "https://t.me/zhurina_polina";
 
-export const CONTACT_EMAIL = "info@hvostun.com";
+export const CONTACT_EMAIL = "tereshchenkova.liu@phystech.edu";
 
 export const TELEGRAM_URL = "https://t.me/hvostundog";
 
