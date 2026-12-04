@@ -12,17 +12,16 @@ type TenureKey = keyof typeof RESEARCH_FORM_URLS;
 export const Route = createFileRoute("/research")({
   head: () => ({
     meta: [
-      { title: `${content.researchQuiz.title} — ${SITE_NAME}` },
-      { name: "description", content: content.researchQuiz.text },
-      { name: "robots", content: "noindex" },
+      { title: `${content.researchQuiz.metaTitle} — ${SITE_NAME}` },
+      { name: "description", content: content.researchQuiz.metaDescription },
     ],
-    links: [{ rel: "canonical", href: "/research" }],
+    links: [{ rel: "canonical", href: "https://hvostun.com/research" }],
   }),
   component: ResearchPage,
 });
 
 function ResearchPage() {
-  const { researchQuiz, researchWhy } = content;
+  const { researchQuiz, researchSituations, researchWhy } = content;
   const [selectedAge, setSelectedAge] = useState<AgeSelection>(null);
 
   const handleAgeSelect = (value: "from_6m" | "under_6m") => {
@@ -63,6 +62,7 @@ function ResearchPage() {
           ← На главную
         </Link>
         <section
+          id="age"
           aria-labelledby="research-quiz-title"
           className="mt-8 flex flex-col gap-6 rounded-[20px] bg-primary p-7 text-primary-foreground sm:p-10 lg:p-14"
         >
@@ -157,7 +157,30 @@ function ResearchPage() {
           )}
         </section>
 
-        <section aria-labelledby="research-why-title" className="mt-16 sm:mt-20">
+        <section
+          aria-labelledby="research-situations-title"
+          className="mt-16 sm:mt-20"
+        >
+          <h2
+            id="research-situations-title"
+            className="display-3 text-primary"
+          >
+            {researchSituations.title}
+          </h2>
+          <ul className="mt-6 border-b border-border">
+            {researchSituations.items.map((item) => (
+              <li
+                key={item.lead}
+                className="border-t border-border py-4 text-base leading-relaxed text-pretty sm:text-[17px]"
+              >
+                <p className="font-semibold text-foreground">{item.lead}</p>
+                <p className="mt-1 text-muted-foreground">{item.text}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section aria-labelledby="research-why-title" className="mt-14 sm:mt-16">
           <h2 id="research-why-title" className="display-3 text-primary">
             {researchWhy.title}
           </h2>
