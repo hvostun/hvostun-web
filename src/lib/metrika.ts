@@ -24,7 +24,7 @@ type MetrikaFunction = ((...args: MetrikaCommand) => void) & {
 };
 
 const counterId = 114251928;
-const enabled = import.meta.env["VITE_YANDEX_METRIKA_ENABLED"] === "true";
+const enabled = import.meta.env["VITE_YANDEX_METRIKA_ENABLED"] !== "false";
 let initialized = false;
 let lastPage: string | undefined;
 
