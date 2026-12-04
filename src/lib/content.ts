@@ -5,7 +5,6 @@
  * В описательных текстах продукт называется «сервис» до получения прав на название.
  */
 
-// TODO: вставить ссылки на Яндекс-формы 0, 1 и 2.
 export const RESEARCH_FORM_URLS = {
   under5: "https://forms.yandex.ru/u/6ad5e89f95add5bbd5eae18e",
   from5to14: "https://forms.yandex.ru/u/6a7f4c8b4936398f0aeaa1d2",
@@ -14,16 +13,12 @@ export const RESEARCH_FORM_URLS = {
 
 export const PILOT_FORM_URL = "https://t.me/zhurina_polina";
 
-// TODO: replace with real project email.
 export const CONTACT_EMAIL = "info@hvostun.com";
 
-// TODO: replace with Telegram channel/chat URL.
 export const TELEGRAM_URL = "https://t.me/hvostundog";
 
-// TODO: replace with approved privacy policy page or document URL.
-export const PRIVACY_POLICY_URL = "/privacy";
+export const PRIVACY_POLICY_URL = "/ppd";
 
-// TODO: replace with approved personal data consent page or document URL.
 export const CONSENT_URL = "/consent";
 
 export const SITE_NAME = "Hvostun";
@@ -60,7 +55,7 @@ export const content = {
     ageStep: {
       stepLabel: "Шаг 1 из 2",
       title: "Какого возраста ваша собака?",
-      text: "Ответ поможет подобрать подходящую анкету.",
+      text: "Исследование адаптации собак в магистратуре МФТИ — анкета займет не более 15 минут.",
       options: [
         { value: "from_6m", label: "От 6 месяцев и старше" },
         { value: "under_6m", label: "Младше 6 месяцев" },
@@ -69,7 +64,7 @@ export const content = {
     backToAgeLabel: "← Изменить возраст",
     tenureStepLabel: "Шаг 2 из 2",
     title: "Когда вы взяли собаку?",
-    text: "Ответ поможет подобрать подходящую анкету.",
+    text: "Ответ поможет подобрать подходящую анкету (до 15 минут).",
     options: [
       { value: "under5", label: "Менее 5 дней назад" },
       { value: "from5to14", label: "От 5 до 14 дней назад" },
@@ -139,22 +134,18 @@ export const content = {
     photoAlt: "Девушка обнимает щенка под деревом",
   },
 
-  // Блок в конце статьи «Первые дни дома».
-  // TODO: на опубликованном сайте в этом блоке есть абзац об исследовании студентов магистратуры МФТИ —
-  // перенести его сюда дословно (в репозитории его нет).
   articleResearch: {
     title: "Только что взяли собаку?",
     text: "Расскажите, как начинаются ваши первые месяцы вместе.",
     cta: "Помочь исследованию",
   },
 
-  // Блок «Зачем это нужно» на /research — тексты с опубликованного сайта
   researchWhy: {
     title: "Зачем это нужно",
     items: [
-      "Результаты исследования в МФТИ помогут разработать сервис поддержки в период адаптации собаки в новом доме.",
-      "Участие не более 15 минут.",
-      "В благодарность отправляем донат от вашего имени в приют, откуда была взята собака, или в фонд помощи животным.",
+      "В рамках исследовательского проекта в магистратуре МФТИ мы изучаем, как собаки привыкают к новому дому в первые дни и недели после переезда.",
+      "Результаты помогут разработать сервис бережной поддержки владельцев в период адаптации питомца.",
+      "Участие добровольное и занимает не более 15 минут.",
     ],
   },
 
@@ -162,7 +153,6 @@ export const content = {
     id: "partnership",
     titleBefore: "Давайте развивать сервис",
     titleAccent: "вместе",
-    // Список заменяет абзац «Ищем приюты…» — та же информация строками «кто — для чего»
     items: [
       { who: "Приюты и волонтерские команды", why: "для пилотирования" },
       { who: "Специалисты", why: "для экспертной оценки методологии" },
@@ -177,7 +167,6 @@ export const content = {
     title: "Подготовка и первые недели дома",
     text: "Как подготовиться к появлению собаки, познакомиться с ней и помочь освоиться после приюта. Статьи о том, что важно сделать заранее и как наладить совместную жизнь в первые недели.",
     cta: "Смотреть статьи",
-    // Статьи раздела: страница /polezno показывает их списком; новая статья — новая запись
     articles: [
       {
         href: "/polezno/pervye-dni-doma",
@@ -186,9 +175,6 @@ export const content = {
         readingTime: "4 минуты чтения",
         soon: false,
       },
-      // Чтобы анонсировать будущую статью, добавьте запись с soon: true и пустыми lead и readingTime:
-      // в списке она будет без ссылки, с пометкой «Скоро». Когда выйдет — заполнить поля,
-      // поставить soon: false и добавить маршрут по href.
       {
         href: "/polezno/skolko-stoit-besplatnaya-sobaka",
         title: "Сколько стоит бесплатная собака?",
