@@ -1,0 +1,12 @@
+node_modules
+.output
+.env*
+.git
+.tanstack
+.wrangler
+.nitro
+.vite
+dist
+coverage
+*.log
+.DS_Store

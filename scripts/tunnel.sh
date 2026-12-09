@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Пробрасывает локальный Vite (порт 5173) наружу через tuna.
-# В .env нужен TUNA_TOKEN и одно из: TUNA_DOMAIN или TUNA_SUBDOMAIN.
+# В .env нужен TUNA_API_KEY (или устаревший TUNA_TOKEN) и одно из: TUNA_DOMAIN или TUNA_SUBDOMAIN.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -8,7 +8,7 @@ ENV_FILE="$ROOT/.env"
 PORT="${PORT:-5173}"
 
 if [[ ! -f "$ENV_FILE" ]]; then
-  echo "Нет $ENV_FILE. Скопируй .env.example в .env и заполни TUNA_TOKEN плюс TUNA_DOMAIN или TUNA_SUBDOMAIN." >&2
+  echo "Нет $ENV_FILE. Скопируй .env.example в .env и заполни TUNA_API_KEY плюс TUNA_DOMAIN или TUNA_SUBDOMAIN." >&2
   exit 1
 fi
 
@@ -23,8 +23,8 @@ while IFS= read -r line || [[ -n "$line" ]]; do
   export "$key=$value"
 done < "$ENV_FILE"
 
-if [[ -z "${TUNA_TOKEN:-}" ]]; then
-  echo "Заполни TUNA_TOKEN в .env" >&2
+if [[ -z "${TUNA_API_KEY:-}" && -z "${TUNA_TOKEN:-}" ]]; then
+  echo "Заполни TUNA_API_KEY в .env. Устаревший TUNA_TOKEN тоже подойдет." >&2
   exit 1
 fi
 

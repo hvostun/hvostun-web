@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-const PUBLISHED_HOSTS = ["hvostun.com", "www.hvostun.com", "hvostun.lovable.app"];
+const PUBLISHED_HOSTS = ["hvostun.com", "www.hvostun.com"];
 
 /**
  * Фото в статье — фотокарточка в стиле главной: белое поле и мягкая тень.

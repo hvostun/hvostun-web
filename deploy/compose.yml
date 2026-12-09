@@ -1,0 +1,37 @@
+name: hvostun-web
+
+services:
+  web-blue:
+    image: ${WEB_BLUE_IMAGE:?Задайте WEB_BLUE_IMAGE в images.env}
+    restart: unless-stopped
+    mem_limit: 256m
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      HOST: 0.0.0.0
+
+  web-green:
+    image: ${WEB_GREEN_IMAGE:?Задайте WEB_GREEN_IMAGE в images.env}
+    restart: unless-stopped
+    mem_limit: 256m
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      HOST: 0.0.0.0
+
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${PROXY_PORT:-8080}:80"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+
+  tuna:
+    image: yuccastream/tuna:latest
+    restart: unless-stopped
+    command: ["http", "proxy:80", "--domain=${TUNA_DOMAIN:-}"]
+    environment:
+      TUNA_API_KEY: ${TUNA_API_KEY:-}
+    depends_on:
+      - proxy
